@@ -4,6 +4,7 @@
 // No embedded raster; bounded grid keeps generated SVG reasonably small.
 function vectorize(rgba,w,h,paper,ink,threshold=.42){
  if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w*h>1024*1024||rgba.length!==w*h*4)throw Error('Invalid image dimensions');
+ if(!Number.isFinite(threshold)||threshold<0||threshold>1)throw Error('Invalid threshold');
  const rgb=s=>{if(!/^#[0-9a-f]{6}$/i.test(s))throw Error('Invalid color');return [1,3,5].map(i=>parseInt(s.slice(i,i+2),16))};
  const p=rgb(paper),k=rgb(ink),d=k.map((n,i)=>n-p[i]),den=d.reduce((s,n)=>s+n*n,0);
  if(!den)throw Error('Paper and ink colors must differ');
