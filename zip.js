@@ -17,6 +17,7 @@ function makeZip(entries) {
   for (const { name, bytes } of entries) {
     const path = enc.encode(name), data = bytes, crc = crc32(data);
     if (path.length > 65535) throw new Error("ZIP filename exceeds classic ZIP limit");
+    if (data.length > 0xffffffff || offset + 30 + path.length + data.length > 0xffffffff) throw new Error("ZIP data exceeds classic ZIP limit");
     const local = new DataView(new ArrayBuffer(30));
     local.setUint32(0, 0x04034b50, true);
     local.setUint16(4, 20, true);
@@ -42,6 +43,7 @@ function makeZip(entries) {
     centralLength += 46 + path.length;
     offset += 30 + path.length + data.length;
   }
+  if (offset + centralLength + 22 > 0xffffffff) throw new Error("ZIP archive exceeds classic ZIP limit");
   const end = new DataView(new ArrayBuffer(22));
   end.setUint32(0, 0x06054b50, true);
   end.setUint16(8, entries.length, true);
