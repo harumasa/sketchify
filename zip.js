@@ -10,6 +10,7 @@ const crc32 = (data) => {
 };
 
 function makeZip(entries) {
+  if (entries.length > 65535) throw new Error("ZIP entry count exceeds classic ZIP limit");
   const enc = new TextEncoder();
   const locals = [], central = [];
   let offset = 0, centralLength = 0;
