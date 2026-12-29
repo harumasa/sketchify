@@ -6,7 +6,7 @@
 
 **Turn any photo into a pencil sketch, charcoal drawing, ink illustration, crosshatch etching or halftone print — entirely in your browser.**
 
-<a href="https://clankclankclankclank.github.io/sketchify/"><img src="docs/badges/live-demo.svg" alt="Live demo"></a> <a href="https://clankclankclankclank.github.io/sketchify/"><img src="docs/badges/pages.svg" alt="GitHub Pages"></a> <a href="LICENSE"><img src="docs/badges/license.svg" alt="MIT license"></a>
+<a href="https://harumasa.github.io/sketchify/"><img src="docs/badges/live-demo.svg" alt="Live demo"></a> <a href="https://harumasa.github.io/sketchify/"><img src="docs/badges/pages.svg" alt="GitHub Pages"></a> <a href="LICENSE"><img src="docs/badges/license.svg" alt="MIT license"></a>
 
 <img src="docs/badges/html.svg" alt="HTML5"> <img src="docs/badges/css.svg" alt="CSS3"> <img src="docs/badges/js.svg" alt="JavaScript"> <img src="docs/badges/canvas.svg" alt="Canvas 2D"> <img src="docs/badges/noupload.svg" alt="No uploads"> <img src="docs/badges/nobuild.svg" alt="No build">
 
@@ -63,7 +63,7 @@ HTML5 · CSS (custom properties, `color-mix`, dark mode) · vanilla JavaScript (
 ## 🏁 Run locally
 
 ```bash
-git clone https://github.com/clankclankclankclank/sketchify
+git clone https://github.com/harumasa/sketchify
 cd sketchify
 python3 -m http.server 8000   # open http://localhost:8000
 ```
